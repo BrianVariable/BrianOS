@@ -1,0 +1,414 @@
+# BrianOS
+## Legacy iPad Air 2 Web Application Launcher
+
+### Project Overview
+
+BrianOS is a lightweight, mobile-first React Progressive Web Application (PWA) designed to extend the useful life of older iPads by providing a modern application launcher and productivity dashboard for browser-based applications.
+
+The application should feel like a native tablet operating system while primarily serving as a curated launch surface for web applications.
+
+Target Device:
+- iPad Air 2 (2014-2015)
+- Safari on older iPadOS versions
+- Touch-first experience
+- Low memory footprint
+- Offline-capable shell
+
+---
+
+# Goals
+
+## Primary Goals
+
+- Replace the traditional iPad home screen experience
+- Provide a native-app feel using web technologies
+- Launch browser-based applications from a single interface
+- Minimize device resource usage
+- Support aging Safari browsers
+- Extend device usefulness by several additional years
+
+## Non-Goals
+
+- Replacing iPadOS
+- Installing unsupported native apps
+- Emulating iOS applications
+- Running applications locally
+
+---
+
+# User Personas
+
+## Brian (Primary User)
+
+Characteristics:
+- Technical user
+- Uses Microsoft ecosystem heavily
+- Uses GitHub extensively
+- Uses AI daily
+- Works with Fabric, Azure, Databricks and Copilot
+- Wants a low-friction dashboard
+
+Goals:
+- Open frequently used services quickly
+- Monitor projects
+- Access AI tools
+- Have a pleasant tablet experience
+
+---
+
+# Functional Requirements
+
+## Application Launcher
+
+### FR-001
+
+System shall display web applications as app-style tiles.
+
+Attributes:
+- Icon
+- Name
+- Description (optional)
+- URL
+
+Example:
+
+- ChatGPT
+- Microsoft Copilot
+- Outlook
+- Teams
+- GitHub
+- Azure Portal
+- Fabric
+- Jira
+- Reddit
+- YouTube
+
+---
+
+### FR-002
+
+System shall launch applications in full-screen browser mode.
+
+Behavior:
+- Remove unnecessary chrome
+- Maximize usable space
+- Preserve app-like experience
+
+---
+
+### FR-003
+
+System shall support application categories.
+
+Default Categories:
+
+Work
+- Outlook
+- Teams
+- Fabric
+- Azure
+
+Development
+- GitHub
+- DevOps
+- Databricks
+
+AI
+- ChatGPT
+- Copilot
+- Claude
+
+Personal
+- Reddit
+- Spotify
+- YouTube
+
+---
+
+### FR-004
+
+System shall support favorites.
+
+Capabilities:
+- Pin app
+- Unpin app
+- Reorder favorites
+
+---
+
+### FR-005
+
+System shall show recent applications.
+
+Information:
+- Last opened
+- Most frequently used
+- Quick relaunch
+
+---
+
+# Dashboard
+
+## FR-006
+
+System shall provide a configurable home dashboard.
+
+Widgets may include:
+
+- Weather
+- Date and time
+- Calendar
+- RSS reader
+- Personal notes
+- Quick links
+
+---
+
+## FR-007
+
+System shall provide an AI command center page.
+
+Suggested links:
+
+- ChatGPT
+- Copilot
+- Gemini
+- Claude
+
+Future support:
+- Custom agents
+- Foundry agents
+- Agent health dashboard
+
+---
+
+## FR-008
+
+System shall provide a work command center.
+
+Suggested items:
+
+- GitHub activity
+- Fabric links
+- Azure shortcuts
+- Teams links
+- Customer workspaces
+
+---
+
+# Appearance
+
+## UI Requirements
+
+### Design Philosophy
+
+Retro-futuristic productivity tablet.
+
+Combination of:
+
+- iPad launcher
+- Microsoft dashboard
+- AI command center
+
+---
+
+### Visual Style
+
+Requirements:
+
+- Dark mode default
+- Large touch targets
+- High contrast
+- Minimal animations
+- Fast rendering
+
+---
+
+### Touch Requirements
+
+Minimum button size:
+
+44 x 44 px
+
+Preferred:
+
+64 x 64 px
+
+---
+
+# Offline Requirements
+
+## FR-009
+
+Application shell shall load offline.
+
+Includes:
+
+- Navigation
+- Icons
+- Settings
+
+---
+
+## FR-010
+
+Cached configuration shall remain available offline.
+
+---
+
+# Settings
+
+## FR-011
+
+User shall be able to manage apps.
+
+Capabilities:
+
+- Add app
+- Edit app
+- Delete app
+- Change icon
+- Change category
+
+---
+
+## FR-012
+
+User shall be able to export configuration.
+
+Export formats:
+
+- JSON
+- Local backup
+
+---
+
+## FR-013
+
+User shall be able to import configuration.
+
+Purpose:
+
+- Device migration
+- Backup restore
+
+---
+
+# Technical Requirements
+
+## Technology Stack
+
+Frontend:
+- React
+- TypeScript
+- Vite
+
+UI:
+- TailwindCSS
+
+State:
+- Zustand
+
+Storage:
+- localStorage
+
+PWA:
+- vite-plugin-pwa
+
+Icons:
+- Hero Icons
+- Lucide
+
+---
+
+# Performance Requirements
+
+Initial Load:
+- < 2 seconds
+
+Application Size:
+- < 5 MB
+
+Memory Usage:
+- Optimized for legacy iPad hardware
+
+Animations:
+- 60fps target
+- Graceful degradation
+
+---
+
+# Browser Compatibility
+
+Primary Target:
+- Safari on iPad Air 2
+
+Secondary:
+- Edge
+- Chrome
+- Firefox
+
+Important:
+- Avoid newest JavaScript features
+- Avoid heavy frameworks
+- Avoid WebGPU dependencies
+- Avoid large client-side databases
+
+---
+
+# Data Model
+
+## App Definition
+
+```json
+{
+  "id": "github",
+  "name": "GitHub",
+  "icon": "github",
+  "category": "development",
+  "url": "https://github.com",
+  "favorite": true
+}
+```
+
+---
+
+# Future Enhancements
+
+Version 2
+
+- GitHub API integration
+- RSS aggregation
+- Calendar integration
+- Azure dashboard integration
+- Fabric capacity monitoring
+
+Version 3
+
+- Agent command center
+- Foundry integration
+- Personal Kanban
+- Work item tracking
+- Customer workspace switching
+
+Version 4
+
+- Remote desktop integration
+- Home lab monitoring
+- Local AI gateway
+- Multi-device sync
+
+---
+
+# Success Criteria
+
+The application is successful when:
+
+- iPad feels useful again
+- Most daily websites launch from a single interface
+- User rarely sees browser UI
+- Performance remains acceptable on 2015 hardware
+- New web applications can be added without code changes
+
+Project Codename:
+BrianOS

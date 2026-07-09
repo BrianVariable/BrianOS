@@ -1,0 +1,5 @@
+# Target browsers for BrianOS.
+# The device is an original iPad Air on iOS 12.5.7 (Safari 12).
+# These queries drive @vitejs/plugin-legacy, autoprefixer, and eslint-plugin-compat.
+iOS >= 12
+Safari >= 12

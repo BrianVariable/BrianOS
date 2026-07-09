@@ -1,0 +1,208 @@
+import type { AppDefinition, Category } from '../types';
+
+export const CONFIG_VERSION = 1;
+
+export const defaultCategories: Category[] = [
+  { id: 'work', name: 'Work', order: 0 },
+  { id: 'development', name: 'Development', order: 1 },
+  { id: 'ai', name: 'AI', order: 2 },
+  { id: 'personal', name: 'Personal', order: 3 },
+];
+
+// Helper to keep the seed list terse and consistent.
+function seed(
+  partial: Omit<AppDefinition, 'favorite' | 'order' | 'embeddable' | 'openCount' | 'createdAt'> &
+    Partial<Pick<AppDefinition, 'favorite' | 'order' | 'embeddable' | 'openCount' | 'createdAt'>>,
+): AppDefinition {
+  return {
+    favorite: false,
+    order: 0,
+    // Nearly every target app blocks iframe embedding, so default to new-tab.
+    embeddable: false,
+    openCount: 0,
+    createdAt: 0,
+    ...partial,
+  };
+}
+
+export const defaultApps: AppDefinition[] = [
+  // Work
+  seed({
+    id: 'outlook',
+    name: 'Outlook',
+    description: 'Email & calendar',
+    url: 'https://outlook.office.com/mail/',
+    iconType: 'lucide',
+    icon: 'Mail',
+    color: '#0f6cbd',
+    category: 'work',
+    favorite: true,
+    order: 0,
+  }),
+  seed({
+    id: 'teams',
+    name: 'Teams',
+    description: 'Chat & meetings',
+    url: 'https://teams.microsoft.com/',
+    iconType: 'lucide',
+    icon: 'Users',
+    color: '#5b5fc7',
+    category: 'work',
+    favorite: true,
+    order: 1,
+  }),
+  seed({
+    id: 'fabric',
+    name: 'Fabric',
+    description: 'Microsoft Fabric',
+    url: 'https://app.fabric.microsoft.com/',
+    iconType: 'lucide',
+    icon: 'Boxes',
+    color: '#12a19a',
+    category: 'work',
+    order: 2,
+  }),
+  seed({
+    id: 'azure',
+    name: 'Azure Portal',
+    description: 'Azure management',
+    url: 'https://portal.azure.com/',
+    iconType: 'lucide',
+    icon: 'Cloud',
+    color: '#0089d6',
+    category: 'work',
+    favorite: true,
+    order: 3,
+  }),
+
+  // Development
+  seed({
+    id: 'github',
+    name: 'GitHub',
+    description: 'Repositories & PRs',
+    url: 'https://github.com/',
+    iconType: 'lucide',
+    icon: 'Github',
+    color: '#8b949e',
+    category: 'development',
+    favorite: true,
+    order: 0,
+  }),
+  seed({
+    id: 'devops',
+    name: 'Azure DevOps',
+    description: 'Boards & pipelines',
+    url: 'https://dev.azure.com/',
+    iconType: 'lucide',
+    icon: 'Infinity',
+    color: '#0078d7',
+    category: 'development',
+    order: 1,
+  }),
+  seed({
+    id: 'databricks',
+    name: 'Databricks',
+    description: 'Data & ML',
+    url: 'https://accounts.cloud.databricks.com/',
+    iconType: 'lucide',
+    icon: 'Database',
+    color: '#ff3621',
+    category: 'development',
+    order: 2,
+  }),
+  seed({
+    id: 'jira',
+    name: 'Jira',
+    description: 'Issue tracking',
+    url: 'https://www.atlassian.com/software/jira',
+    iconType: 'lucide',
+    icon: 'SquareKanban',
+    color: '#2684ff',
+    category: 'development',
+    order: 3,
+  }),
+
+  // AI
+  seed({
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    description: 'OpenAI assistant',
+    url: 'https://chat.openai.com/',
+    iconType: 'lucide',
+    icon: 'MessageSquare',
+    color: '#10a37f',
+    category: 'ai',
+    favorite: true,
+    order: 0,
+  }),
+  seed({
+    id: 'copilot',
+    name: 'Copilot',
+    description: 'Microsoft Copilot',
+    url: 'https://copilot.microsoft.com/',
+    iconType: 'lucide',
+    icon: 'Bot',
+    color: '#5b8cff',
+    category: 'ai',
+    favorite: true,
+    order: 1,
+  }),
+  seed({
+    id: 'claude',
+    name: 'Claude',
+    description: 'Anthropic assistant',
+    url: 'https://claude.ai/',
+    iconType: 'lucide',
+    icon: 'Sparkles',
+    color: '#d97757',
+    category: 'ai',
+    order: 2,
+  }),
+  seed({
+    id: 'gemini',
+    name: 'Gemini',
+    description: 'Google assistant',
+    url: 'https://gemini.google.com/',
+    iconType: 'lucide',
+    icon: 'Gem',
+    color: '#4285f4',
+    category: 'ai',
+    order: 3,
+  }),
+
+  // Personal
+  seed({
+    id: 'reddit',
+    name: 'Reddit',
+    description: 'Front page',
+    url: 'https://www.reddit.com/',
+    iconType: 'lucide',
+    icon: 'MessageCircle',
+    color: '#ff4500',
+    category: 'personal',
+    order: 0,
+  }),
+  seed({
+    id: 'spotify',
+    name: 'Spotify',
+    description: 'Music',
+    url: 'https://open.spotify.com/',
+    iconType: 'lucide',
+    icon: 'Music',
+    color: '#1db954',
+    category: 'personal',
+    order: 1,
+  }),
+  seed({
+    id: 'youtube',
+    name: 'YouTube',
+    description: 'Videos',
+    url: 'https://www.youtube.com/',
+    iconType: 'lucide',
+    icon: 'Youtube',
+    color: '#ff0000',
+    category: 'personal',
+    favorite: true,
+    order: 2,
+  }),
+];
