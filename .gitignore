@@ -26,6 +26,11 @@ Thumbs.db
 # Vite / PWA generated
 dev-dist/
 
+# TypeScript build info & stray composite emit
+*.tsbuildinfo
+vite.config.js
+vite.config.d.ts
+
 # Environment
 .env
 .env.*
