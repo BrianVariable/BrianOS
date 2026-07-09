@@ -59,6 +59,10 @@ export default defineConfig(({ mode }) => ({
   ],
 
   build: {
+    // Output to docs/ so GitHub Pages can serve it via "Deploy from a branch"
+    // (main /docs) — no GitHub Actions required.
+    outDir: 'docs',
+    emptyOutDir: true,
     // The legacy plugin owns JS transpile targets (via its `targets` option).
     // In legacy-only mode CSS is injected at runtime by the SystemJS entry.
     // Avoid emitting CSS syntax Safari 12 can't parse.
